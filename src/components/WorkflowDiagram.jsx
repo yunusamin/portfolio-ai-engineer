@@ -1,94 +1,59 @@
 import React, { useState } from 'react';
-import { Camera, FileText, Table, AlertTriangle, Send, CheckCircle2 } from 'lucide-react';
+import { Camera, FileText, Table, AlertTriangle, Send } from 'lucide-react';
+import { featuredWorkData } from '../data/portfolioData';
 
 export default function WorkflowDiagram() {
   const [activeStep, setActiveStep] = useState(0);
+  const { steps, pipelineTitle, pipelineHint } = featuredWorkData;
 
-  const steps = [
-    {
-      id: 'ingest',
-      number: '01',
-      title: 'Receipt Ingestion',
-      subtitle: 'Webhook Trigger',
-      icon: <Camera size={20} />,
-      color: '#38bdf8',
-      description: 'Incoming receipt images (JPEG, PNG, PDF) are captured through automated n8n webhook listeners from mobile uploads or email attachments.',
-      output: 'Binary image buffer & metadata payload'
-    },
-    {
-      id: 'extract',
-      number: '02',
-      title: 'Expense Extraction',
-      subtitle: 'Document AI Parsing',
-      icon: <FileText size={20} />,
-      color: 'var(--accent-teal)',
-      description: 'Parses optical text to extract structured JSON data: Vendor Name, Timestamp, Category, Subtotal, Tax, and Grand Total.',
-      output: '{ vendor: "Apex Hardware", total: 420.50, category: "Operations" }'
-    },
-    {
-      id: 'sync',
-      number: '03',
-      title: 'Spreadsheet Sync',
-      subtitle: 'Financial Ledger',
-      icon: <Table size={20} />,
-      color: '#10b981',
-      description: 'Appends extracted expense records directly into company accounting sheets, eliminating manual data entry errors and keeping logs real-time.',
-      output: 'Row appended to Master_Expenses_2026'
-    },
-    {
-      id: 'monitor',
-      number: '04',
-      title: 'Budget Monitor',
-      subtitle: 'Threshold Logic Node',
-      icon: <AlertTriangle size={20} />,
-      color: '#f59e0b',
-      description: 'Calculates month-to-date aggregate spending against predefined department budgets and flags variances exceeding safety limits.',
-      output: 'Condition: CurrentSpend ($9,450) > Threshold ($8,000) => TRUE'
-    },
-    {
-      id: 'alert',
-      number: '05',
-      title: 'Automated Alert',
-      subtitle: 'Email Dispatcher',
-      icon: <Send size={20} />,
-      color: '#ec4899',
-      description: 'Immediately triggers rich HTML alert emails to department leads with receipt snapshots, expense breakdown, and recommended action steps.',
-      output: 'Dispatched alert email to Operations Lead'
+  const getStepIcon = (id) => {
+    switch (id) {
+      case 'ingest':
+        return <Camera size={18} aria-hidden="true" />;
+      case 'extract':
+        return <FileText size={18} aria-hidden="true" />;
+      case 'sync':
+        return <Table size={18} aria-hidden="true" />;
+      case 'monitor':
+        return <AlertTriangle size={18} aria-hidden="true" />;
+      case 'alert':
+        return <Send size={18} aria-hidden="true" />;
+      default:
+        return <FileText size={18} aria-hidden="true" />;
     }
-  ];
+  };
+
+  const current = steps[activeStep];
 
   return (
     <div
       style={{
-        backgroundColor: 'rgba(11, 15, 18, 0.95)',
-        border: '1px solid var(--border-medium)',
-        borderRadius: 'var(--radius-lg)',
-        padding: '2rem',
-        marginTop: '2rem'
+        backgroundColor: 'var(--bg-alt)',
+        border: '1px solid var(--sky-100)',
+        borderRadius: 'var(--radius-md)',
+        padding: '1.5rem'
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
-        <div>
-          <span className="section-tag" style={{ marginBottom: '0.25rem' }}>Pipeline Architecture</span>
-          <h4 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-            Interactive n8n Pipeline Flow
-          </h4>
-        </div>
-        <span className="badge-chip">
-          <CheckCircle2 size={13} />
-          Click a node to inspect payload
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '0.75rem',
+          marginBottom: '1.25rem'
+        }}
+      >
+        <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-heading)' }}>
+          {pipelineTitle}
+        </h3>
+        <span style={{ fontSize: '0.825rem', color: 'var(--text-muted)' }}>
+          {pipelineHint}
         </span>
       </div>
 
-      {/* Horizontal Step Nodes */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-          gap: '0.75rem',
-          marginBottom: '1.75rem'
-        }}
-      >
+      {/* Clickable 5-step list */}
+      <div className="pipeline-steps-grid" style={{ marginBottom: '1.25rem' }}>
         {steps.map((step, idx) => {
           const isSelected = activeStep === idx;
           return (
@@ -97,29 +62,47 @@ export default function WorkflowDiagram() {
               type="button"
               onClick={() => setActiveStep(idx)}
               style={{
-                backgroundColor: isSelected ? 'rgba(45, 212, 191, 0.12)' : 'rgba(255, 255, 255, 0.02)',
-                border: isSelected ? `1px solid ${step.color}` : '1px solid var(--border-subtle)',
-                borderRadius: 'var(--radius-md)',
-                padding: '1rem',
+                background: isSelected ? 'var(--brand-gradient)' : '#FFFFFF',
+                border: isSelected ? '1px solid transparent' : '1px solid var(--sky-100)',
+                borderRadius: 'var(--radius-sm)',
+                padding: '0.9rem',
                 textAlign: 'left',
                 cursor: 'pointer',
-                transition: 'all var(--transition-fast)',
+                transition: 'border-color var(--transition), background var(--transition), transform var(--transition)',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '0.5rem',
-                color: 'inherit'
+                gap: '0.35rem',
+                color: isSelected ? '#FFFFFF' : 'inherit'
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: step.color, fontWeight: 700 }}>
-                  STEP {step.number}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  color: isSelected ? '#FFFFFF' : 'var(--primary)'
+                }}
+              >
+                <span style={{ fontSize: '0.75rem', fontWeight: 700 }}>
+                  Step {step.number}
                 </span>
-                <span style={{ color: step.color }}>{step.icon}</span>
+                {getStepIcon(step.id)}
               </div>
-              <div style={{ fontSize: '0.925rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+              <div
+                style={{
+                  fontSize: '0.9rem',
+                  fontWeight: 600,
+                  color: isSelected ? '#FFFFFF' : 'var(--text-heading)'
+                }}
+              >
                 {step.title}
               </div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <div
+                style={{
+                  fontSize: '0.78rem',
+                  color: isSelected ? 'rgba(255, 255, 255, 0.85)' : 'var(--text-muted)'
+                }}
+              >
                 {step.subtitle}
               </div>
             </button>
@@ -127,58 +110,89 @@ export default function WorkflowDiagram() {
         })}
       </div>
 
-      {/* Selected Step Inspector Box */}
-      <div
-        style={{
-          padding: '1.5rem',
-          backgroundColor: 'rgba(18, 24, 30, 0.85)',
-          border: '1px solid var(--border-accent)',
-          borderRadius: 'var(--radius-md)',
-          display: 'grid',
-          gridTemplateColumns: '1.2fr 1fr',
-          gap: '1.5rem',
-          alignItems: 'center'
-        }}
-        className="inspector-grid"
-      >
+      {/* Payload Preview Panel */}
+      <div className="inspector-grid">
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '0.5rem' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: steps[activeStep].color, fontWeight: 700 }}>
-              {steps[activeStep].number} // {steps[activeStep].title}
-            </span>
+          <div
+            style={{
+              fontSize: '0.8rem',
+              fontWeight: 700,
+              color: 'var(--teal)',
+              marginBottom: '0.35rem'
+            }}
+          >
+            Step {current.number} — {current.title}
           </div>
-          <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
-            {steps[activeStep].description}
+          <p style={{ fontSize: '0.925rem', color: '#E2E8F0', lineHeight: 1.6, margin: 0 }}>
+            {current.description}
           </p>
         </div>
 
         <div
           style={{
-            padding: '1rem 1.25rem',
-            backgroundColor: '#070a0c',
-            border: '1px solid var(--border-subtle)',
+            padding: '1rem 1.125rem',
+            backgroundColor: 'rgba(255, 255, 255, 0.06)',
+            border: '1px solid rgba(219, 234, 254, 0.16)',
             borderRadius: 'var(--radius-sm)',
             fontFamily: 'var(--font-mono)',
-            fontSize: '0.8rem'
+            fontSize: '0.825rem'
           }}
         >
-          <div style={{ color: 'var(--text-muted)', fontSize: '0.7rem', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
-            Pipeline Output Artifact:
+          <div
+            style={{
+              fontSize: '0.7rem',
+              fontWeight: 600,
+              color: '#94A3B8',
+              textTransform: 'uppercase',
+              letterSpacing: '0.04em',
+              marginBottom: '0.35rem'
+            }}
+          >
+            Payload Preview
           </div>
-          <div style={{ color: 'var(--accent-teal)', wordBreak: 'break-all' }}>
-            {steps[activeStep].output}
+          <div
+            style={{
+              color: 'var(--teal)',
+              fontWeight: 500,
+              wordBreak: 'break-word'
+            }}
+          >
+            {current.output}
           </div>
         </div>
       </div>
 
       <style>{`
+        .pipeline-steps-grid {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 0.75rem;
+        }
+        .inspector-grid {
+          padding: 1.25rem;
+          background-color: var(--navy);
+          border-radius: var(--radius-sm);
+          display: grid;
+          grid-template-columns: 1.2fr 1fr;
+          gap: 1.25rem;
+          align-items: center;
+        }
+        @media (max-width: 960px) {
+          .pipeline-steps-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
         @media (max-width: 768px) {
           .inspector-grid {
-            grid-template-columns: 1fr !important;
+            grid-template-columns: 1fr;
+          }
+        }
+        @media (max-width: 480px) {
+          .pipeline-steps-grid {
+            grid-template-columns: 1fr;
           }
         }
       `}</style>
     </div>
   );
 }
-

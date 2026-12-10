@@ -1,113 +1,196 @@
 /**
- * Portfolio Data Configuration
- * Strictly adheres to the verified details for Yunus Amin.
+ * Centralized Landing Page Copy & Configuration
+ * Edit all text, links, and placeholders from this single file.
  */
 
-export const personalInfo = {
-  name: "Yunus Amin",
-  title: "CS Student & Aspiring AI Engineer",
-  tagline: "Architecting intelligent multi-agent workflows and scalable AI automation systems.",
-  about: [
-    "I am a passionate Computer Science student with experience in designing and architecting intelligent multi-agent workflows. I specialize in developing clean, scalable, and efficient AI-powered solutions that solve real-world automation challenges.",
-    "My interests include Agentic AI, AI automation, intelligent agents, and workflow engineering."
+export const siteConfig = {
+  brandName: "Amanah Automation",
+  pronunciation: "Amanah (a-MAH-nah)",
+  ownerName: "Yunus Amin",
+  tagline: "AI agents and workflow automation for small businesses.",
+  calLink: "[CAL_LINK]",
+  navLinks: [
+    { label: "Services", href: "#services", id: "services" },
+    { label: "Work", href: "#work", id: "work" },
+    { label: "About", href: "#about", id: "about" },
+    { label: "Contact", href: "#contact", id: "contact" }
   ],
-  coreSpecialization: "Designing, architecting, and deploying resilient multi-agent automation pipelines.",
   socials: {
     email: "yunuskhan11011@gmail.com",
     linkedin: "https://linkedin.com/in/yunus-amin",
+    github: "[GITHUB_URL]",
     twitter: "https://x.com/yunus_amin"
   }
 };
 
-export const educationList = [
-  {
-    degree: "Bachelor of Science in Computer Science (BSCS)",
-    institution: "Government Degree College (GDC), Hayatabad, Peshawar",
-    duration: "2025 – 2029",
-    semester: "3rd Semester",
-    statusBadge: "3rd Semester",
-    details: "Foundational computer science studies including data structures, algorithmic design, systems programming, and modern software architecture."
+export const heroData = {
+  eyebrow: "Amanah Automation",
+  h1: "I build AI agents and automations that save your team hours every week.",
+  subtext:
+    "Receipt processing, lead follow-up, reporting and more. Reliable n8n and Python workflows that replace manual work.",
+  primaryCta: {
+    label: "Book a Free Call",
+    href: "[CAL_LINK]"
   },
-  {
-    degree: "Agentic AI Certification Course",
-    institution: "Saylani Mass IT Training (SMIT), Peshawar",
-    duration: "In Progress",
-    semester: "Enrolled",
-    statusBadge: "Currently Enrolled",
-    details: "Specialized training focused on agentic AI architectures, autonomous decision-making loops, tool execution, and complex workflow orchestration."
-  }
-];
-
-export const technicalSkills = [
-  {
-    category: "Programming Languages",
-    description: "Core languages utilized for system logic, algorithms, and backend services.",
-    skills: [
-      {
-        name: "Python",
-        description: "Primary language for AI automation, scripting, and multi-agent systems."
-      },
-      {
-        name: "C++",
-        description: "Foundational language for performance-critical computing and data structures."
-      }
-    ]
+  secondaryCta: {
+    label: "See My Work",
+    href: "#work"
   },
-  {
-    category: "AI & Automation",
-    description: "Specialized focus in autonomous agents, multi-agent coordination, and workflows.",
-    skills: [
-      {
-        name: "Agentic AI",
-        description: "Designing autonomous cognitive loops with planning, tool invocation, and reflection."
-      },
-      {
-        name: "Multi-Agent Systems",
-        description: "Coordinating collaborative specialized agents to solve distributed, multi-step tasks."
-      },
-      {
-        name: "n8n Workflow Automation",
-        description: "Building production-grade, event-driven integration pipelines and webhook automation."
-      }
-    ]
-  }
-];
+  visualTitle: "Multi-Agent Workflow"
+};
 
-export const featuredProjects = [
-  {
-    id: "receipt-processing-workflow",
-    title: "Automated Receipt Processing & Budget Alert Workflow",
-    technology: "n8n Workflow Automation",
-    category: "AI & Workflow Automation",
-    badge: "Production Pipeline",
-    description:
-      "An automated n8n pipeline that extracts expense information from receipt images, updates financial spreadsheets, and sends automated email notifications when predefined budget thresholds are exceeded.",
-    businessImpact:
-      "Eliminates manual receipt transcription, protects against budget overruns in real time, and ensures immediate financial record consistency across business operations.",
-    features: [
-      "Automated receipt image processing.",
-      "Expense data extraction.",
-      "Automatic financial spreadsheet updates.",
-      "Budget threshold monitoring.",
-      "Automated email alerts when spending limits are exceeded."
-    ],
-    architecture: [
-      { step: "01", name: "Image Ingestion", role: "Receives receipt uploads via webhook/trigger" },
-      { step: "02", name: "Data Extraction", role: "Extracts vendor, line items, and monetary totals" },
-      { step: "03", name: "Spreadsheet Sync", role: "Appends validated records into financial sheets" },
-      { step: "04", name: "Threshold Analysis", role: "Compares cumulative spending against quota" },
-      { step: "05", name: "Automated Alerts", role: "Dispatches instant email warnings on breach" }
-    ]
-  }
-];
+export const servicesData = {
+  label: "Services",
+  title: "How I help your business save time",
+  subtitle:
+    "Practical AI and workflow automation built around the tools your team already uses.",
+  items: [
+    {
+      id: "workflow-automation",
+      title: "AI Workflow Automation (n8n)",
+      description:
+        "Connect your email, CRM, forms, and spreadsheets so repetitive multi-step tasks run automatically in the background.",
+      outcomeLabel: "Typical outcome:",
+      outcomeText: "Manual handoffs and copy-paste work replaced by reliable scheduled or trigger-based runs."
+    },
+    {
+      id: "ai-agents",
+      title: "AI Agents and Assistants",
+      description:
+        "Custom agents with tool calling that triage inquiries, draft follow-ups, summarize updates, and route tasks to the right person.",
+      outcomeLabel: "Typical outcome:",
+      outcomeText: "Faster response times on routine requests without adding extra headcount."
+    },
+    {
+      id: "document-extraction",
+      title: "Document and Data Extraction",
+      description:
+        "Turn receipts, invoices, and incoming forms into clean, structured rows in Google Sheets, Excel, or your database.",
+      outcomeLabel: "Typical outcome:",
+      outcomeText: "Zero manual data entry from PDFs and images, with consistent formatting every time."
+    }
+  ]
+};
 
-export const clientTestimonials = [
-  {
-    quote:
-      "Yunus built an incredible receipt processing workflow using N8N for our financial operations. The automated budget alert feature saved us dozens of hours in manual tracking.",
-    client: "Sarah Jenkins",
-    position: "Operations Lead at Apex Tech",
-    email: "sarah.jenkins@apextech.io"
-  }
-];
+export const featuredWorkData = {
+  label: "Featured Work",
+  title: "Automated Receipt Processing and Budget Alert",
+  badge: "[Demo Project]",
+  subtitle:
+    "An end-to-end n8n workflow that turns raw receipt uploads into live expense tracking and automated budget alerts.",
+  loomOrScreenshotUrl: "[LOOM_OR_SCREENSHOT_URL]",
+  caseStudy: {
+    problem:
+      "Manual receipt entry into spreadsheets is slow, error-prone, and leaves teams unaware when department spending crosses monthly limits.",
+    solution:
+      "An automated n8n pipeline ingests receipt images via webhook, extracts vendor, date, and totals, syncs rows to a financial spreadsheet, and checks cumulative spend against a budget threshold.",
+    result:
+      "Eliminates manual transcription, keeps expense sheets up to date in real time, and sends an immediate email alert when spending exceeds the set limit."
+  },
+  pipelineTitle: "5-Step Pipeline",
+  pipelineHint: "Click any step to inspect its role and sample payload",
+  steps: [
+    {
+      id: "ingest",
+      number: "01",
+      title: "Receipt Ingestion",
+      subtitle: "Webhook Trigger",
+      description:
+        "Incoming receipt images (JPEG, PNG, PDF) are captured through an automated n8n webhook listener from uploads or email attachments.",
+      output: "Binary image buffer & metadata payload"
+    },
+    {
+      id: "extract",
+      number: "02",
+      title: "Expense Extraction",
+      subtitle: "Document Parsing",
+      description:
+        "Parses receipt text to extract structured fields: vendor name, date, category, subtotal, tax, and grand total.",
+      output: '{ "vendor": "Apex Hardware", "total": 420.50, "category": "Operations" }'
+    },
+    {
+      id: "sync",
+      number: "03",
+      title: "Spreadsheet Sync",
+      subtitle: "Financial Ledger",
+      description:
+        "Appends the validated expense record directly into the company accounting sheet so records stay current without manual entry.",
+      output: "Row appended to Master_Expenses_2026"
+    },
+    {
+      id: "monitor",
+      number: "04",
+      title: "Budget Monitor",
+      subtitle: "Threshold Check",
+      description:
+        "Compares month-to-date aggregate spending against the predefined budget quota and flags any overrun.",
+      output: "Condition: CurrentSpend ($9,450) > Threshold ($8,000) => TRUE"
+    },
+    {
+      id: "alert",
+      number: "05",
+      title: "Automated Alert",
+      subtitle: "Email Notification",
+      description:
+        "Dispatches an instant alert email with the expense breakdown and receipt reference when the budget limit is exceeded.",
+      output: "Dispatched alert email to Operations Lead"
+    }
+  ]
+};
 
+export const trustData = {
+  title: "How I handle your data",
+  items: [
+    "Only the permissions each workflow needs",
+    "Error alerts, so failures never go unnoticed",
+    "Written handoff notes with every project",
+    "Clear scope and price before work starts",
+    "Your data is never shared or reused"
+  ]
+};
+
+export const skillsData = {
+  label: "Skills",
+  title: "Tools & Technologies",
+  subtitle: "Core stack used to build dependable agents, integrations, and backend logic.",
+  items: [
+    "n8n",
+    "Agentic AI",
+    "Multi-Agent Systems",
+    "LLM tool calling",
+    "Webhooks and APIs",
+    "Python",
+    "C++"
+  ]
+};
+
+export const aboutData = {
+  label: "About",
+  title: "Who I Am",
+  photoUrl: "[PHOTO]",
+  initials: "YA",
+  introPrefix: "Hi, I'm ",
+  boldName: "Yunus Amin",
+  introSuffix:
+    ", the developer behind Amanah Automation. I build AI agents and n8n workflow automations that take repetitive work off your team's plate. I focus on clear scope, reliable workflows and simple handoffs, so you always know how things run. Amanah means something entrusted to your care. It's the standard I hold my work to.",
+  credentials: "BSCS student | Agentic AI certification, Saylani Mass IT Training"
+};
+
+export const ctaBandData = {
+  headline: "Have a repetitive process eating your team's time? Let's automate it.",
+  buttonLabel: "Book a Free Call",
+  buttonHref: "[CAL_LINK]"
+};
+
+export const contactData = {
+  label: "Contact",
+  title: "Get in Touch",
+  subtitle:
+    "Tell Amanah Automation what manual process you want to automate, or reach out directly.",
+  formTitle: "Send a Message to Amanah Automation",
+  formspreeEndpoint: "[FORMSPREE_ENDPOINT]",
+  successMessage: "Thanks, I'll reply within 24 hours",
+  availabilityTitle: "Prefer a quick call?",
+  availabilityText:
+    "Book a short discovery call to walk through your workflow and see what can be automated."
+};

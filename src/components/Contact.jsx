@@ -1,22 +1,21 @@
 import React, { useState } from 'react';
-import { Mail, Linkedin, Twitter, Send, Copy, Check, MessageSquare, ArrowUpRight } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { Mail, Linkedin, Send, Copy, Check, ArrowUpRight, Calendar, AlertCircle } from 'lucide-react';
+import { siteConfig, contactData } from '../data/portfolioData';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: '',
     message: ''
   });
   const [copied, setCopied] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState('idle'); // 'idle' | 'loading' | 'success' | 'error'
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleCopyEmail = async () => {
     try {
       if (navigator.clipboard) {
-        await navigator.clipboard.writeText(personalInfo.socials.email);
+        await navigator.clipboard.writeText(siteConfig.socials.email);
       }
       setCopied(true);
       setTimeout(() => setCopied(false), 3000);
@@ -25,81 +24,127 @@ export default function Contact() {
     }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
+  const validate = () => {
+    if (!formData.name.trim()) {
+      return 'Please enter your name.';
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      return 'Please enter a valid email address.';
+    }
+    if (!formData.message.trim()) {
+      return 'Please describe what you want to automate.';
+    }
+    return '';
+  };
 
-    // Simulate sending form message
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-    }, 900);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const validationError = validate();
+    if (validationError) {
+      setStatus('error');
+      setErrorMsg(validationError);
+      return;
+    }
+
+    const endpoint = contactData.formspreeEndpoint;
+    if (!endpoint || endpoint === '[FORMSPREE_ENDPOINT]') {
+      setStatus('error');
+      setErrorMsg('Form endpoint is not configured yet. Please email directly or book a call.');
+      return;
+    }
+
+    setStatus('loading');
+    setErrorMsg('');
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim()
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Submission failed');
+      }
+
+      setStatus('success');
+      setFormData({ name: '', email: '', message: '' });
+    } catch {
+      setStatus('error');
+      setErrorMsg('Something went wrong sending your message. Please try again or email directly.');
+    }
   };
 
   const contactLinks = [
     {
       label: 'Direct Email',
-      value: personalInfo.socials.email,
-      href: `mailto:${personalInfo.socials.email}`,
-      icon: <Mail size={20} color="var(--accent-teal)" />,
-      actionText: 'Compose Email'
+      value: siteConfig.socials.email,
+      href: `mailto:${siteConfig.socials.email}`,
+      icon: <Mail size={19} color="var(--primary)" aria-hidden="true" />
     },
     {
-      label: 'LinkedIn Profile',
+      label: 'LinkedIn',
       value: 'linkedin.com/in/yunus-amin',
-      href: personalInfo.socials.linkedin,
-      icon: <Linkedin size={20} color="#38bdf8" />,
-      actionText: 'Connect on LinkedIn'
-    },
-    {
-      label: 'Twitter / X',
-      value: 'x.com/yunus_amin',
-      href: personalInfo.socials.twitter,
-      icon: <Twitter size={20} color="#ec4899" />,
-      actionText: 'Follow on X'
+      href: siteConfig.socials.linkedin,
+      icon: <Linkedin size={19} color="var(--primary)" aria-hidden="true" />
     }
   ];
 
-  return (
-    <section id="contact" className="section">
-      <div className="container">
-        <span className="section-tag">06 // Connect</span>
-        <h2 className="section-title">Get In Touch</h2>
-        <p className="section-subtitle">
-          Interested in multi-agent workflows, AI automation pipelines, or collaborative research? Let's build something remarkable together.
-        </p>
+  const inputStyle = {
+    width: '100%',
+    padding: '0.725rem 0.9rem',
+    backgroundColor: '#ffffff',
+    border: '1px solid var(--border-color)',
+    borderRadius: 'var(--radius-sm)',
+    color: 'var(--text-heading)',
+    fontFamily: 'inherit',
+    fontSize: '0.925rem'
+  };
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1.25fr',
-            gap: '2.5rem',
-            alignItems: 'start'
-          }}
-          className="contact-layout"
-        >
-          {/* Left Column: Direct Links & Info */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            {contactLinks.map((item, idx) => (
+  const labelStyle = {
+    display: 'block',
+    fontSize: '0.825rem',
+    fontWeight: 600,
+    color: 'var(--text-heading)',
+    marginBottom: '0.35rem'
+  };
+
+  return (
+    <section id="contact" className="section section-sky">
+      <div className="container">
+        <span className="section-label">{contactData.label}</span>
+        <h2 className="section-title">{contactData.title}</h2>
+        <p className="section-subtitle">{contactData.subtitle}</p>
+
+        <div className="contact-layout">
+          {/* Left Column: Direct Email, LinkedIn, Book a Call */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            {contactLinks.map((item) => (
               <div
-                key={idx}
-                className="glass-card"
+                key={item.label}
+                className="card"
                 style={{
-                  padding: '1.4rem 1.5rem',
+                  padding: '1.15rem 1.25rem',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  gap: '1rem'
+                  gap: '0.75rem'
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', minWidth: 0 }}>
                   <div
                     style={{
-                      width: '42px',
-                      height: '42px',
+                      width: '40px',
+                      height: '40px',
                       borderRadius: 'var(--radius-sm)',
-                      backgroundColor: 'rgba(255, 255, 255, 0.03)',
-                      border: '1px solid var(--border-subtle)',
+                      backgroundColor: 'var(--sky-50)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -108,35 +153,46 @@ export default function Contact() {
                   >
                     {item.icon}
                   </div>
-                  <div>
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>
                       {item.label}
                     </div>
-                    <div style={{ fontSize: '0.975rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+                    <div
+                      style={{
+                        fontSize: '0.925rem',
+                        fontWeight: 600,
+                        color: 'var(--text-heading)',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap'
+                      }}
+                    >
                       {item.value}
                     </div>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
                   {item.label === 'Direct Email' && (
                     <button
                       type="button"
                       onClick={handleCopyEmail}
                       title="Copy email address"
+                      aria-label="Copy email address"
                       style={{
                         padding: '8px',
-                        background: 'rgba(255, 255, 255, 0.05)',
-                        border: '1px solid var(--border-subtle)',
+                        backgroundColor: '#ffffff',
+                        border: '1px solid var(--border-color)',
                         borderRadius: 'var(--radius-sm)',
-                        color: copied ? '#10b981' : 'var(--text-secondary)',
+                        color: copied ? 'var(--primary)' : 'var(--text-body)',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
-                        justifyContent: 'center'
+                        justifyContent: 'center',
+                        transition: 'border-color var(--transition), color var(--transition)'
                       }}
                     >
-                      {copied ? <Check size={16} /> : <Copy size={16} />}
+                      {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
                     </button>
                   )}
 
@@ -145,228 +201,163 @@ export default function Contact() {
                     target={item.label === 'Direct Email' ? undefined : '_blank'}
                     rel={item.label === 'Direct Email' ? undefined : 'noopener noreferrer'}
                     className="btn btn-secondary btn-sm"
-                    style={{ padding: '0.5rem 0.75rem' }}
+                    style={{ padding: '0.5rem 0.65rem' }}
+                    aria-label={`Open ${item.label}`}
                   >
-                    <ArrowUpRight size={16} />
+                    <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
                 </div>
               </div>
             ))}
 
-            {/* Quick Collaboration Notice */}
-            <div
-              style={{
-                padding: '1.25rem 1.5rem',
-                backgroundColor: 'rgba(45, 212, 191, 0.05)',
-                border: '1px solid var(--border-accent)',
-                borderRadius: 'var(--radius-md)'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--accent-teal)', marginBottom: '0.4rem', fontWeight: 600 }}>
-                <MessageSquare size={16} />
-                <span>Open for Inquiries & Roles</span>
+            <div className="card" style={{ padding: '1.25rem 1.35rem' }}>
+              <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-heading)', marginBottom: '0.35rem' }}>
+                {contactData.availabilityTitle}
               </div>
-              <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
-                Whether you're looking to automate enterprise processes, discuss intelligent agent architectures, or explore internship opportunities, feel free to reach out.
+              <p style={{ fontSize: '0.875rem', color: 'var(--text-body)', lineHeight: 1.6, marginBottom: '1rem' }}>
+                {contactData.availabilityText}
               </p>
+              <a href={siteConfig.calLink} className="btn btn-primary" style={{ width: '100%' }}>
+                <Calendar size={16} aria-hidden="true" />
+                <span>Book a Call</span>
+              </a>
             </div>
           </div>
 
-          {/* Right Column: Professional Contact Form */}
-          <div className="glass-card" style={{ padding: '2.25rem' }}>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
-              Send a Message
+          {/* Right Column: Contact Form */}
+          <div className="card" style={{ padding: '2rem' }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-heading)', marginBottom: '0.35rem' }}>
+              {contactData.formTitle}
             </h3>
-            <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginBottom: '1.75rem' }}>
-              Fill out this form or dispatch an email directly to <span style={{ color: 'var(--accent-teal)' }}>{personalInfo.socials.email}</span>.
+            <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
+              Or email directly at{' '}
+              <a href={`mailto:${siteConfig.socials.email}`} style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 500 }}>
+                {siteConfig.socials.email}
+              </a>
             </p>
 
-            {submitted ? (
+            {status === 'success' ? (
               <div
+                role="status"
                 style={{
                   padding: '2rem',
-                  backgroundColor: 'rgba(16, 185, 129, 0.08)',
-                  border: '1px solid rgba(16, 185, 129, 0.3)',
-                  borderRadius: 'var(--radius-md)',
+                  backgroundColor: 'var(--sky-50)',
+                  border: '1px solid var(--sky-100)',
+                  borderRadius: 'var(--radius-sm)',
                   textAlign: 'center'
                 }}
               >
                 <div
                   style={{
-                    width: '48px',
-                    height: '48px',
+                    width: '44px',
+                    height: '44px',
                     borderRadius: '50%',
-                    backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                    backgroundColor: '#FFFFFF',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#10b981',
-                    margin: '0 auto 1rem auto'
+                    color: 'var(--primary)',
+                    margin: '0 auto 0.875rem auto'
                   }}
                 >
-                  <Check size={24} />
+                  <Check size={22} aria-hidden="true" />
                 </div>
-                <h4 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
-                  Thank You, {formData.name || 'Friend'}!
+                <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-heading)', marginBottom: '0.4rem' }}>
+                  {contactData.successMessage}
                 </h4>
-                <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
-                  Your message has been recorded. I'll get back to you promptly.
-                </p>
                 <button
                   type="button"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setFormData({ name: '', email: '', subject: '', message: '' });
-                  }}
+                  onClick={() => setStatus('idle')}
                   className="btn btn-secondary btn-sm"
+                  style={{ marginTop: '0.75rem' }}
                 >
                   Send Another Message
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }} className="form-row">
+              <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
+                {status === 'error' && errorMsg && (
+                  <div
+                    role="alert"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '0.5rem',
+                      padding: '0.75rem 1rem',
+                      backgroundColor: '#fef2f2',
+                      border: '1px solid #fecaca',
+                      borderRadius: 'var(--radius-sm)',
+                      color: '#b91c1c',
+                      fontSize: '0.875rem'
+                    }}
+                  >
+                    <AlertCircle size={17} style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
+
+                <div className="form-row">
                   <div>
-                    <label
-                      style={{
-                        display: 'block',
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.75rem',
-                        color: 'var(--text-secondary)',
-                        marginBottom: '0.4rem',
-                        textTransform: 'uppercase'
-                      }}
-                    >
-                      Your Name *
+                    <label htmlFor="contact-name" style={labelStyle}>
+                      Name *
                     </label>
                     <input
+                      id="contact-name"
+                      name="name"
                       type="text"
                       required
-                      placeholder="e.g. Sarah Jenkins"
+                      placeholder="Your name"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      style={{
-                        width: '100%',
-                        padding: '0.75rem 1rem',
-                        backgroundColor: 'rgba(11, 15, 18, 0.8)',
-                        border: '1px solid var(--border-subtle)',
-                        borderRadius: 'var(--radius-sm)',
-                        color: 'var(--text-primary)',
-                        fontFamily: 'inherit',
-                        fontSize: '0.925rem'
-                      }}
+                      style={inputStyle}
                     />
                   </div>
 
                   <div>
-                    <label
-                      style={{
-                        display: 'block',
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.75rem',
-                        color: 'var(--text-secondary)',
-                        marginBottom: '0.4rem',
-                        textTransform: 'uppercase'
-                      }}
-                    >
-                      Your Email *
+                    <label htmlFor="contact-email" style={labelStyle}>
+                      Email *
                     </label>
                     <input
+                      id="contact-email"
+                      name="email"
                       type="email"
                       required
-                      placeholder="name@company.com"
+                      placeholder="you@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      style={{
-                        width: '100%',
-                        padding: '0.75rem 1rem',
-                        backgroundColor: 'rgba(11, 15, 18, 0.8)',
-                        border: '1px solid var(--border-subtle)',
-                        borderRadius: 'var(--radius-sm)',
-                        color: 'var(--text-primary)',
-                        fontFamily: 'inherit',
-                        fontSize: '0.925rem'
-                      }}
+                      style={inputStyle}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label
-                    style={{
-                      display: 'block',
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.75rem',
-                      color: 'var(--text-secondary)',
-                      marginBottom: '0.4rem',
-                      textTransform: 'uppercase'
-                    }}
-                  >
-                    Subject
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Project Inquiry / Agentic Workflow Discussion"
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '0.75rem 1rem',
-                      backgroundColor: 'rgba(11, 15, 18, 0.8)',
-                      border: '1px solid var(--border-subtle)',
-                      borderRadius: 'var(--radius-sm)',
-                      color: 'var(--text-primary)',
-                      fontFamily: 'inherit',
-                      fontSize: '0.925rem'
-                    }}
-                  />
-                </div>
-
-                <div>
-                  <label
-                    style={{
-                      display: 'block',
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.75rem',
-                      color: 'var(--text-secondary)',
-                      marginBottom: '0.4rem',
-                      textTransform: 'uppercase'
-                    }}
-                  >
-                    Message *
+                  <label htmlFor="contact-message" style={labelStyle}>
+                    What do you want to automate? *
                   </label>
                   <textarea
+                    id="contact-message"
+                    name="message"
                     required
                     rows={4}
-                    placeholder="Tell me about your goals, current bottlenecks, or how we can collaborate..."
+                    placeholder="Describe the manual workflow, tools involved, and what you want automated..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '0.75rem 1rem',
-                      backgroundColor: 'rgba(11, 15, 18, 0.8)',
-                      border: '1px solid var(--border-subtle)',
-                      borderRadius: 'var(--radius-sm)',
-                      color: 'var(--text-primary)',
-                      fontFamily: 'inherit',
-                      fontSize: '0.925rem',
-                      resize: 'vertical'
-                    }}
+                    style={{ ...inputStyle, resize: 'vertical' }}
                   />
                 </div>
 
                 <button
                   type="submit"
-                  disabled={loading}
+                  disabled={status === 'loading'}
                   className="btn btn-primary"
-                  style={{ width: '100%', marginTop: '0.5rem' }}
+                  style={{ width: '100%', marginTop: '0.25rem' }}
                 >
-                  {loading ? (
-                    <span>Dispatching...</span>
+                  {status === 'loading' ? (
+                    <span>Sending...</span>
                   ) : (
                     <>
-                      <span>Send Inquiry</span>
-                      <Send size={16} />
+                      <span>Send Message</span>
+                      <Send size={16} aria-hidden="true" />
                     </>
                   )}
                 </button>
@@ -377,16 +368,26 @@ export default function Contact() {
       </div>
 
       <style>{`
+        .contact-layout {
+          display: grid;
+          grid-template-columns: 1fr 1.25fr;
+          gap: 2rem;
+          align-items: start;
+        }
+        .form-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+        }
         @media (max-width: 860px) {
           .contact-layout {
-            grid-template-columns: 1fr !important;
+            grid-template-columns: 1fr;
           }
           .form-row {
-            grid-template-columns: 1fr !important;
+            grid-template-columns: 1fr;
           }
         }
       `}</style>
     </section>
   );
 }
-

@@ -1,22 +1,42 @@
 import React from 'react';
-import { ArrowUp, Mail, Linkedin, Twitter } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { Mail, Linkedin, Github, Twitter } from 'lucide-react';
+import { siteConfig } from '../data/portfolioData';
+import { isPlaceholder } from '../theme';
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
+  const socialLinks = [
+    {
+      label: 'LinkedIn',
+      href: siteConfig.socials.linkedin,
+      icon: <Linkedin size={18} aria-hidden="true" />,
+      external: true
+    },
+    {
+      label: 'GitHub',
+      href: siteConfig.socials.github,
+      icon: <Github size={18} aria-hidden="true" />,
+      external: true
+    },
+    {
+      label: 'X',
+      href: siteConfig.socials.twitter,
+      icon: <Twitter size={18} aria-hidden="true" />,
+      external: true
+    },
+    {
+      label: 'Email',
+      href: `mailto:${siteConfig.socials.email}`,
+      icon: <Mail size={18} aria-hidden="true" />,
+      external: false
+    }
+  ].filter((item) => item.href && !isPlaceholder(item.href));
 
   return (
     <footer
       style={{
-        borderTop: '1px solid var(--border-subtle)',
-        backgroundColor: 'rgba(11, 15, 18, 0.95)',
-        padding: '3rem 0',
-        marginTop: 'auto'
+        backgroundColor: 'var(--navy)',
+        color: '#FFFFFF',
+        padding: '3.25rem 0'
       }}
     >
       <div className="container">
@@ -27,169 +47,78 @@ export default function Footer() {
             justifyContent: 'space-between',
             flexWrap: 'wrap',
             gap: '1.5rem',
-            paddingBottom: '2rem',
-            borderBottom: '1px solid var(--border-subtle)'
+            paddingBottom: '1.75rem',
+            borderBottom: '1px solid rgba(148, 163, 184, 0.2)'
           }}
         >
-          {/* Left: Brand Monogram & Info */}
+          {/* Left: Brand, Tagline & Pronunciation */}
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '0.4rem' }}>
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: '28px',
-                  height: '28px',
-                  backgroundColor: 'rgba(45, 212, 191, 0.1)',
-                  border: '1px solid var(--border-accent)',
-                  borderRadius: 'var(--radius-sm)',
-                  color: 'var(--accent-teal)',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.75rem',
-                  fontWeight: 800
-                }}
-              >
-                YA
-              </span>
-              <span style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                {personalInfo.name}
-              </span>
+            <div
+              style={{
+                fontSize: '1.05rem',
+                fontWeight: 700,
+                color: '#FFFFFF',
+                marginBottom: '0.25rem'
+              }}
+            >
+              {siteConfig.brandName}
             </div>
-            <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', margin: 0 }}>
-              {personalInfo.title}
+            <p style={{ fontSize: '0.9rem', color: '#94A3B8', margin: '0 0 0.25rem 0' }}>
+              {siteConfig.tagline}
+            </p>
+            <p style={{ fontSize: '0.8rem', color: '#94A3B8', margin: 0 }}>
+              {siteConfig.pronunciation}
             </p>
           </div>
 
-          {/* Center / Right: Social Links */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <a
-              href={`mailto:${personalInfo.socials.email}`}
-              title="Email Yunus"
-              aria-label="Direct Email"
-              style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: 'var(--radius-sm)',
-                backgroundColor: 'rgba(255, 255, 255, 0.03)',
-                border: '1px solid var(--border-subtle)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--text-secondary)',
-                textDecoration: 'none',
-                transition: 'all var(--transition-fast)'
-              }}
-              className="social-btn"
-            >
-              <Mail size={18} />
-            </a>
-
-            <a
-              href={personalInfo.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="LinkedIn Profile"
-              aria-label="LinkedIn"
-              style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: 'var(--radius-sm)',
-                backgroundColor: 'rgba(255, 255, 255, 0.03)',
-                border: '1px solid var(--border-subtle)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--text-secondary)',
-                textDecoration: 'none',
-                transition: 'all var(--transition-fast)'
-              }}
-              className="social-btn"
-            >
-              <Linkedin size={18} />
-            </a>
-
-            <a
-              href={personalInfo.socials.twitter}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Twitter / X Profile"
-              aria-label="Twitter / X"
-              style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: 'var(--radius-sm)',
-                backgroundColor: 'rgba(255, 255, 255, 0.03)',
-                border: '1px solid var(--border-subtle)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--text-secondary)',
-                textDecoration: 'none',
-                transition: 'all var(--transition-fast)'
-              }}
-              className="social-btn"
-            >
-              <Twitter size={18} />
-            </a>
-
-            {/* Back to top */}
-            <button
-              type="button"
-              onClick={scrollToTop}
-              title="Back to top"
-              aria-label="Scroll back to top"
-              style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: 'var(--radius-sm)',
-                backgroundColor: 'rgba(45, 212, 191, 0.1)',
-                border: '1px solid var(--border-accent)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--accent-teal)',
-                cursor: 'pointer',
-                transition: 'all var(--transition-fast)'
-              }}
-            >
-              <ArrowUp size={18} />
-            </button>
+          {/* Right: Socials */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            {socialLinks.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                aria-label={item.label}
+                title={item.label}
+                className="footer-social-btn"
+                style={{
+                  width: '38px',
+                  height: '38px',
+                  borderRadius: 'var(--radius-sm)',
+                  backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                  border: '1px solid rgba(148, 163, 184, 0.25)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: '#94A3B8',
+                  textDecoration: 'none',
+                  transition: 'color var(--transition), border-color var(--transition)'
+                }}
+              >
+                {item.icon}
+              </a>
+            ))}
           </div>
         </div>
 
-        {/* Bottom copyright line */}
         <div
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '1rem',
-            paddingTop: '1.5rem',
-            fontFamily: 'var(--font-mono)',
-            fontSize: '0.78rem',
-            color: 'var(--text-muted)'
+            paddingTop: '1.25rem',
+            fontSize: '0.825rem',
+            color: '#94A3B8'
           }}
         >
-          <div>
-            &copy; {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
-          </div>
-          <div>
-            Engineered with React, JavaScript &amp; Modern Glassmorphism.
-          </div>
+          &copy; {new Date().getFullYear()} {siteConfig.brandName}. All rights reserved.
         </div>
       </div>
 
       <style>{`
-        .social-btn:hover {
-          color: var(--accent-teal) !important;
-          border-color: var(--border-accent) !important;
-          background: rgba(45, 212, 191, 0.08) !important;
-          transform: translateY(-2px);
+        .footer-social-btn:hover {
+          color: #60A5FA !important;
+          border-color: #60A5FA !important;
         }
       `}</style>
     </footer>
   );
 }
-

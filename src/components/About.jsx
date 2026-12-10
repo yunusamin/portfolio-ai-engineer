@@ -1,143 +1,133 @@
 import React from 'react';
-import { Bot, Workflow, Cpu, Layers } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { aboutData } from '../data/portfolioData';
+import { isPlaceholder } from '../theme';
 
 export default function About() {
-  const interestCards = [
-    {
-      icon: <Bot size={22} color="var(--accent-teal)" />,
-      title: "Agentic AI",
-      desc: "Architecting autonomous reasoning loops, tool calling, and cognitive reflection mechanisms."
-    },
-    {
-      icon: <Workflow size={22} color="#38bdf8" />,
-      title: "AI Automation",
-      desc: "Transforming manual business processes into automated, self-healing event-driven pipelines."
-    },
-    {
-      icon: <Cpu size={22} color="#a855f7" />,
-      title: "Intelligent Agents",
-      desc: "Deploying specialized agents with distinct domain capabilities, roles, and communication protocols."
-    },
-    {
-      icon: <Layers size={22} color="#f59e0b" />,
-      title: "Workflow Engineering",
-      desc: "Building production-grade integrations, spreadsheet syncs, webhook routers, and alerting nodes."
-    }
-  ];
+  const hasRealPhoto = aboutData.photoUrl && !isPlaceholder(aboutData.photoUrl);
 
   return (
-    <section id="about" className="section">
+    <section id="about" className="section section-alt">
       <div className="container">
-        <span className="section-tag">01 // Profile</span>
-        <h2 className="section-title">About Me</h2>
-        <p className="section-subtitle">
-          Bridging foundational computer science with cutting-edge autonomous intelligence and production automation.
-        </p>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1.2fr 1fr',
-            gap: '2.5rem',
-            alignItems: 'start'
-          }}
-          className="about-grid"
-        >
-          {/* Main Narrative */}
-          <div className="glass-card" style={{ padding: '2.25rem' }}>
-            <p style={{ fontSize: '1.05rem', color: 'var(--text-primary)', lineHeight: 1.8, marginBottom: '1.25rem' }}>
-              {personalInfo.about[0]}
-            </p>
-            <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '2rem' }}>
-              {personalInfo.about[1]}
-            </p>
-
-            {/* Core Mission Banner */}
+        <div className="about-grid">
+          {/* Avatar / Photo Slot with Offset Blue Shape */}
+          <div
+            style={{
+              position: 'relative',
+              width: '100%',
+              maxWidth: '280px',
+              margin: '0 auto',
+              paddingRight: '14px',
+              paddingBottom: '14px'
+            }}
+          >
+            {/* Offset blue shape */}
             <div
+              aria-hidden="true"
               style={{
-                padding: '1.25rem 1.5rem',
-                backgroundColor: 'rgba(45, 212, 191, 0.05)',
-                borderLeft: '3px solid var(--accent-teal)',
-                borderRadius: '0 var(--radius-md) var(--radius-md) 0'
+                position: 'absolute',
+                top: '14px',
+                left: '14px',
+                right: 0,
+                bottom: 0,
+                backgroundColor: 'var(--sky-100)',
+                borderRadius: '16px',
+                zIndex: 0
               }}
-            >
+            />
+
+            {hasRealPhoto ? (
+              <img
+                src={aboutData.photoUrl}
+                alt={`${aboutData.boldName}, Amanah Automation`}
+                style={{
+                  position: 'relative',
+                  zIndex: 1,
+                  width: '100%',
+                  aspectRatio: '1 / 1',
+                  objectFit: 'cover',
+                  borderRadius: '16px',
+                  display: 'block',
+                  boxShadow: 'var(--shadow-card)'
+                }}
+              />
+            ) : (
               <div
+                role="img"
+                aria-label={`Avatar with initials ${aboutData.initials} for ${aboutData.boldName}`}
                 style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.725rem',
-                  textTransform: 'uppercase',
-                  color: 'var(--accent-teal)',
-                  letterSpacing: '0.06em',
-                  marginBottom: '0.35rem'
+                  position: 'relative',
+                  zIndex: 1,
+                  width: '100%',
+                  aspectRatio: '1 / 1',
+                  background: 'var(--brand-gradient)',
+                  borderRadius: '16px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: '#FFFFFF',
+                  fontSize: '3.5rem',
+                  fontWeight: 800,
+                  letterSpacing: '-0.02em',
+                  boxShadow: 'var(--shadow-card-hover)'
                 }}
               >
-                Core Engineering Philosophy
+                {aboutData.initials}
               </div>
-              <p
-                style={{
-                  fontSize: '1rem',
-                  fontWeight: 600,
-                  color: 'var(--text-primary)',
-                  lineHeight: 1.5,
-                  margin: 0
-                }}
-              >
-                "Building clean, scalable, and efficient AI-powered solutions that solve real-world automation challenges."
-              </p>
-            </div>
+            )}
           </div>
 
-          {/* 4 Focus Pillars */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1rem' }}>
-            {interestCards.map((card, idx) => (
-              <div
-                key={idx}
-                className="glass-card"
-                style={{
-                  padding: '1.25rem 1.5rem',
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '1rem'
-                }}
-              >
-                <div
-                  style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: 'var(--radius-sm)',
-                    backgroundColor: 'rgba(255, 255, 255, 0.03)',
-                    border: '1px solid var(--border-subtle)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0
-                  }}
-                >
-                  {card.icon}
-                </div>
-                <div>
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
-                    {card.title}
-                  </h3>
-                  <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>
-                    {card.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
+          {/* Bio Copy */}
+          <div style={{ minWidth: 0 }}>
+            <span className="section-label">{aboutData.label}</span>
+            <h2 className="section-title">{aboutData.title}</h2>
+
+            <p
+              style={{
+                fontSize: '1.025rem',
+                color: 'var(--text-body)',
+                lineHeight: 1.75,
+                marginBottom: '1.5rem'
+              }}
+            >
+              {aboutData.introPrefix}
+              <strong style={{ color: 'var(--text-heading)', fontWeight: 700 }}>
+                {aboutData.boldName}
+              </strong>
+              {aboutData.introSuffix}
+            </p>
+
+            <div
+              style={{
+                display: 'inline-block',
+                padding: '0.625rem 1rem',
+                backgroundColor: '#FFFFFF',
+                border: '1px solid var(--sky-100)',
+                borderRadius: 'var(--radius-sm)',
+                fontSize: '0.875rem',
+                fontWeight: 600,
+                color: 'var(--text-heading)'
+              }}
+            >
+              {aboutData.credentials}
+            </div>
           </div>
         </div>
       </div>
 
       <style>{`
-        @media (max-width: 860px) {
+        .about-grid {
+          display: grid;
+          grid-template-columns: 280px 1fr;
+          gap: 3.25rem;
+          align-items: center;
+        }
+        @media (max-width: 820px) {
           .about-grid {
-            grid-template-columns: 1fr !important;
+            grid-template-columns: 1fr;
+            gap: 2.25rem;
           }
         }
       `}</style>
     </section>
   );
 }
-

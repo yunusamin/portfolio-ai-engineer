@@ -1,11 +1,12 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Education from './components/Education';
-import Skills from './components/Skills';
+import Services from './components/Services';
 import Projects from './components/Projects';
-import Testimonials from './components/Testimonials';
+import TrustBlock from './components/TrustBlock';
+import Skills from './components/Skills';
+import About from './components/About';
+import CtaBand from './components/CtaBand';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -23,11 +24,12 @@ export default function App() {
       {/* Main Content Landmark */}
       <main id="main-content">
         <Hero />
-        <About />
-        <Education />
-        <Skills />
+        <Services />
         <Projects />
-        <Testimonials />
+        <TrustBlock />
+        <Skills />
+        <About />
+        <CtaBand />
         <Contact />
       </main>
 
@@ -36,4 +38,3 @@ export default function App() {
     </div>
   );
 }
-

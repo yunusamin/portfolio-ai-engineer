@@ -1,168 +1,136 @@
 import React from 'react';
-import { CheckCircle2, Zap, ArrowUpRight, ShieldCheck, FileSpreadsheet, Bell, Receipt, Cpu } from 'lucide-react';
-import { featuredProjects } from '../data/portfolioData';
+import { ExternalLink } from 'lucide-react';
+import { featuredWorkData } from '../data/portfolioData';
+import { theme, isPlaceholder } from '../theme';
 import WorkflowDiagram from './WorkflowDiagram';
 
 export default function Projects() {
-  const project = featuredProjects[0];
+  const { caseStudy, loomOrScreenshotUrl } = featuredWorkData;
+  const hasWalkthrough = loomOrScreenshotUrl && !isPlaceholder(loomOrScreenshotUrl);
 
   return (
-    <section id="projects" className="section">
+    <section id="work" className="section section-sky">
       <div className="container">
-        <span className="section-tag">04 // Showcase</span>
-        <h2 className="section-title">Featured Projects</h2>
-        <p className="section-subtitle">
-          Real-world automation architectures designed for high operational reliability and business impact.
-        </p>
-
-        {/* Featured Project Showcase Card */}
+        <span className="section-label">{featuredWorkData.label}</span>
         <div
-          className="glass-card"
           style={{
-            padding: '2.5rem',
-            border: '1px solid var(--border-accent)',
-            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(45, 212, 191, 0.05)'
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.75rem',
+            flexWrap: 'wrap',
+            marginBottom: '0.875rem'
           }}
         >
-          {/* Top Tag & Badges */}
-          <div
+          <h2 className="section-title" style={{ marginBottom: 0 }}>
+            {featuredWorkData.title}
+          </h2>
+          <span
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '1rem',
-              marginBottom: '1.5rem'
+              display: 'inline-block',
+              fontSize: '0.78rem',
+              fontWeight: 600,
+              color: 'var(--primary-hover)',
+              backgroundColor: '#FFFFFF',
+              border: '1px solid var(--sky-100)',
+              padding: '0.25rem 0.75rem',
+              borderRadius: 'var(--radius-full)'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  backgroundColor: 'rgba(245, 158, 11, 0.12)',
-                  border: '1px solid rgba(245, 158, 11, 0.35)',
-                  color: '#f59e0b',
-                  padding: '4px 12px',
-                  borderRadius: 'var(--radius-full)',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.78rem',
-                  fontWeight: 600
-                }}
-              >
-                <Zap size={14} />
-                {project.technology}
-              </span>
-              <span className="badge-chip">{project.badge}</span>
-            </div>
+            {featuredWorkData.badge}
+          </span>
+        </div>
 
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-              Verified In Production
-            </span>
+        <p className="section-subtitle">{featuredWorkData.subtitle}</p>
+
+        <div className="card" style={{ padding: '2rem', backgroundColor: '#FFFFFF', border: '1px solid var(--sky-100)' }}>
+          {/* Problem / Solution / Result */}
+          <div className="psr-grid" style={{ marginBottom: '2rem' }}>
+            <div className="psr-box">
+              <div className="psr-label" style={{ color: theme.colors.amber }}>Problem</div>
+              <p className="psr-text">{caseStudy.problem}</p>
+            </div>
+            <div className="psr-box">
+              <div className="psr-label" style={{ color: theme.colors.primary }}>Solution</div>
+              <p className="psr-text">{caseStudy.solution}</p>
+            </div>
+            <div className="psr-box">
+              <div className="psr-label" style={{ color: theme.colors.teal }}>Result</div>
+              <p className="psr-text">{caseStudy.result}</p>
+            </div>
           </div>
 
-          {/* Title */}
-          <h3
-            style={{
-              fontSize: 'clamp(1.6rem, 3vw, 2.25rem)',
-              fontWeight: 800,
-              color: 'var(--text-primary)',
-              lineHeight: 1.25,
-              marginBottom: '1.25rem'
-            }}
-          >
-            {project.title}
-          </h3>
-
-          {/* Description */}
-          <p
-            style={{
-              fontSize: '1.1rem',
-              color: 'var(--text-secondary)',
-              lineHeight: 1.7,
-              marginBottom: '1.75rem',
-              maxWidth: '880px'
-            }}
-          >
-            {project.description}
-          </p>
-
-          {/* Business Impact Box */}
-          <div
-            style={{
-              backgroundColor: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: 'var(--radius-md)',
-              padding: '1.25rem 1.5rem',
-              marginBottom: '2.25rem'
-            }}
-          >
+          {/* Walkthrough / Screenshot Slot (only rendered when a real URL is provided) */}
+          {hasWalkthrough && (
             <div
               style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.75rem',
-                textTransform: 'uppercase',
-                color: 'var(--accent-teal)',
-                letterSpacing: '0.06em',
-                marginBottom: '0.35rem'
+                padding: '1.25rem 1.5rem',
+                backgroundColor: 'var(--sky-50)',
+                border: '1px solid var(--sky-100)',
+                borderRadius: 'var(--radius-md)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '1rem',
+                marginBottom: '2rem'
               }}
             >
-              Enterprise Value & Impact
-            </div>
-            <p style={{ fontSize: '0.975rem', color: 'var(--text-primary)', margin: 0, lineHeight: 1.6 }}>
-              {project.businessImpact}
-            </p>
-          </div>
-
-          {/* Key Features Grid */}
-          <div style={{ marginBottom: '2.5rem' }}>
-            <h4
-              style={{
-                fontSize: '1rem',
-                fontFamily: 'var(--font-mono)',
-                color: 'var(--text-primary)',
-                marginBottom: '1.25rem',
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em'
-              }}
-            >
-              Key Engineering Capabilities
-            </h4>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                gap: '1rem'
-              }}
-            >
-              {project.features.map((feature, fIdx) => (
-                <div
-                  key={fIdx}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    gap: '10px',
-                    padding: '0.9rem 1.1rem',
-                    backgroundColor: 'rgba(11, 15, 18, 0.6)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: 'var(--radius-md)'
-                  }}
-                >
-                  <CheckCircle2 size={18} color="var(--accent-teal)" style={{ flexShrink: 0, marginTop: '2px' }} />
-                  <span style={{ fontSize: '0.925rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>
-                    {feature}
-                  </span>
+              <div>
+                <div style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-heading)' }}>
+                  Workflow Walkthrough / Screenshot
                 </div>
-              ))}
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-body)' }}>
+                  {loomOrScreenshotUrl}
+                </div>
+              </div>
+              <a
+                href={loomOrScreenshotUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary btn-sm"
+              >
+                <span>View Walkthrough</span>
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
             </div>
-          </div>
+          )}
 
-          {/* Interactive Architecture Flow Diagram */}
+          {/* 5-Step Clickable Pipeline + Payload Preview */}
           <WorkflowDiagram />
         </div>
       </div>
+
+      <style>{`
+        .psr-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.25rem;
+        }
+        .psr-box {
+          padding: 1.25rem;
+          background-color: #FFFFFF;
+          border: 1px solid var(--sky-100);
+          border-radius: var(--radius-sm);
+        }
+        .psr-label {
+          font-size: 0.78rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          margin-bottom: 0.45rem;
+        }
+        .psr-text {
+          font-size: 0.925rem;
+          color: var(--text-body);
+          line-height: 1.6;
+          margin: 0;
+        }
+        @media (max-width: 860px) {
+          .psr-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
     </section>
   );
 }
-
